@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-ar-aging-hero-en-dark.webp">
-  <img src="docs/assets/dsh-ar-aging-hero-en-light.webp" width="100%" alt="Banner do dsh-ar-aging: cinco faixas fixas de aging (0-30 28,9%, 31-60 21,0%, 61-90 5,9%, 91-180 27,2%, 180+ 17,1%), anel do índice vencido em 71,13% e principais clientes vencidos; dados do fixture quickstart com as_of 2026-06-30">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-ar-aging/main/docs/assets/dsh-ar-aging-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-ar-aging/main/docs/assets/dsh-ar-aging-hero-en-light.webp" width="100%" alt="Banner do dsh-ar-aging: cinco faixas fixas de aging (0-30 28,9%, 31-60 21,0%, 61-90 5,9%, 91-180 27,2%, 180+ 17,1%), anel do índice vencido em 71,13% e principais clientes vencidos; dados do fixture quickstart com as_of 2026-06-30">
 </picture>
 
 # dsh-ar-aging
@@ -44,8 +44,8 @@ Em uma frase: lê um CSV local de contas a receber, calcula a idade a partir da 
 - **Não serve para**: converter várias moedas em uma (não há FX aqui); baixas, provisão para devedores duvidosos, impairment ou conselhos de cobrança; PDF, digitalizações ou Excel como entrada direta (exporte CSV primeiro); substituir um auditor, consultor fiscal ou decisão de crédito; notas de crédito / faturas negativas.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-ar-aging-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-ar-aging-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-ar-aging: ar-ledger.csv (7 colunas) → validação ar_ingest (R0) → dois relógios em paralelo, invoice_date dá age_days e a faixa fixa, due_date dá days_past_due e a marca de vencido; o resultado é projetado nos campos do relatório e ar_export (R1, summary ou detail) grava em $DSH_HOME/dsh-ar-aging/exports/">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-ar-aging/main/docs/assets/dsh-ar-aging-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-ar-aging/main/docs/assets/dsh-ar-aging-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-ar-aging: ar-ledger.csv (7 colunas) → validação ar_ingest (R0) → dois relógios em paralelo, invoice_date dá age_days e a faixa fixa, due_date dá days_past_due e a marca de vencido; o resultado é projetado nos campos do relatório e ar_export (R1, summary ou detail) grava em $DSH_HOME/dsh-ar-aging/exports/">
 </picture>
 
 ## Instalação em três passos
@@ -142,9 +142,9 @@ Reproduza o exemplo incluído e compare com o arquivo dourado:
 node samples/quickstart/run.mjs --check
 ```
 
-![Saída real em terminal do quickstart do dsh-ar-aging](docs/assets/quickstart.png)
+![Saída real em terminal do quickstart do dsh-ar-aging](https://raw.githubusercontent.com/PerryLink/dsh-ar-aging/main/docs/assets/quickstart.png)
 
-![Saída real em terminal do quickstart do dsh-ar-aging](docs/assets/dsh-ar-aging-demo.gif)
+![Saída real em terminal do quickstart do dsh-ar-aging](https://raw.githubusercontent.com/PerryLink/dsh-ar-aging/main/docs/assets/dsh-ar-aging-demo.gif)
 
 *A versão animada da mesma execução.*
 

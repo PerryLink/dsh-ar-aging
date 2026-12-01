@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-ar-aging-hero-en-dark.webp">
-  <img src="docs/assets/dsh-ar-aging-hero-en-light.webp" width="100%" alt="dsh-ar-aging banner: fixed five aging buckets (0-30 28.9%, 31-60 21.0%, 61-90 5.9%, 91-180 27.2%, 180+ 17.1%), an overdue-ratio ring at 71.13% and the top overdue customers, all from the checked-in quickstart fixture at as_of 2026-06-30">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-ar-aging/main/docs/assets/dsh-ar-aging-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-ar-aging/main/docs/assets/dsh-ar-aging-hero-en-light.webp" width="100%" alt="dsh-ar-aging banner: fixed five aging buckets (0-30 28.9%, 31-60 21.0%, 61-90 5.9%, 91-180 27.2%, 180+ 17.1%), an overdue-ratio ring at 71.13% and the top overdue customers, all from the checked-in quickstart fixture at as_of 2026-06-30">
 </picture>
 
 # dsh-ar-aging
@@ -44,8 +44,8 @@ Read a local AR ledger CSV, age open invoices from their invoice date (`as_of - 
 - **Does not fit:** converting multiple currencies into one (no FX here); write-offs, bad-debt provisioning, impairment or collection advice; PDF, scans or Excel as direct input (export CSV first); replacing an auditor, tax adviser or credit decision; credit notes / negative invoices.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-ar-aging-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-ar-aging-flow-v5-light.svg" width="100%" alt="dsh-ar-aging structure: ar-ledger.csv (7 columns) → ar_ingest validation (R0) → two clocks in parallel, invoice_date yields age_days into the fixed five-bucket staircase, due_date yields days_past_due and the overdue flag; the result is projected to report fields and ar_export (R1, summary or detail) writes it under $DSH_HOME/dsh-ar-aging/exports/">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-ar-aging/main/docs/assets/dsh-ar-aging-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-ar-aging/main/docs/assets/dsh-ar-aging-flow-v5-light.svg" width="100%" alt="dsh-ar-aging structure: ar-ledger.csv (7 columns) → ar_ingest validation (R0) → two clocks in parallel, invoice_date yields age_days into the fixed five-bucket staircase, due_date yields days_past_due and the overdue flag; the result is projected to report fields and ar_export (R1, summary or detail) writes it under $DSH_HOME/dsh-ar-aging/exports/">
 </picture>
 
 ## Three-step setup
@@ -141,9 +141,9 @@ Reproduce the bundled sample and compare with the golden file:
 node samples/quickstart/run.mjs --check
 ```
 
-![dsh-ar-aging quickstart terminal output](docs/assets/quickstart.png)
+![dsh-ar-aging quickstart terminal output](https://raw.githubusercontent.com/PerryLink/dsh-ar-aging/main/docs/assets/quickstart.png)
 
-![dsh-ar-aging quickstart terminal output](docs/assets/dsh-ar-aging-demo.gif)
+![dsh-ar-aging quickstart terminal output](https://raw.githubusercontent.com/PerryLink/dsh-ar-aging/main/docs/assets/dsh-ar-aging-demo.gif)
 
 *The animated version of the same run.*
 

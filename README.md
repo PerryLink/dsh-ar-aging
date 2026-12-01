@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-ar-aging-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-ar-aging-hero-zh-light.webp" width="100%" alt="dsh-ar-aging 横幅：右侧是固定五桶账龄（0-30 28.9%、31-60 21.0%、61-90 5.9%、91-180 27.2%、180+ 17.1%）、逾期占比 71.13% 的环形图与 Top 逾期客户；数据取自 quickstart 样例，as_of 2026-06-30">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-ar-aging/main/docs/assets/dsh-ar-aging-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-ar-aging/main/docs/assets/dsh-ar-aging-hero-zh-light.webp" width="100%" alt="dsh-ar-aging 横幅：右侧是固定五桶账龄（0-30 28.9%、31-60 21.0%、61-90 5.9%、91-180 27.2%、180+ 17.1%）、逾期占比 71.13% 的环形图与 Top 逾期客户；数据取自 quickstart 样例，as_of 2026-06-30">
 </picture>
 
 # dsh-ar-aging
@@ -44,8 +44,8 @@ dsh plugin --profile <profile> add dsh-ar-aging
 - **不适合**：多币种需要折算成一种货币（本包不做汇率）；需要核销、坏账准备、减值或催收建议；PDF / 扫描件 / Excel 直接输入（请先导出成 CSV）；替代审计师或税务师判断；带负数金额的贷记单 / 红字发票。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-ar-aging-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-ar-aging-flow-v5-light.svg" width="100%" alt="dsh-ar-aging 结构：ar-ledger.csv（7 列）→ ar_ingest 校验（R0）→ 两个时钟并行，invoice_date 算 age_days 落进固定五桶阶梯，due_date 算 days_past_due 判逾期；结果汇总为 report 字段，再由 ar_export（R1，summary 或 detail）写到 $DSH_HOME/dsh-ar-aging/exports/">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-ar-aging/main/docs/assets/dsh-ar-aging-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-ar-aging/main/docs/assets/dsh-ar-aging-flow-v5-light.svg" width="100%" alt="dsh-ar-aging 结构：ar-ledger.csv（7 列）→ ar_ingest 校验（R0）→ 两个时钟并行，invoice_date 算 age_days 落进固定五桶阶梯，due_date 算 days_past_due 判逾期；结果汇总为 report 字段，再由 ar_export（R1，summary 或 detail）写到 $DSH_HOME/dsh-ar-aging/exports/">
 </picture>
 
 ## 三步上手
@@ -136,9 +136,9 @@ dsh plugin --profile <profile> add dsh-ar-aging
 node samples/quickstart/run.mjs --check
 ```
 
-![dsh-ar-aging quickstart 真实运行输出](docs/assets/quickstart.png)
+![dsh-ar-aging quickstart 真实运行输出](https://raw.githubusercontent.com/PerryLink/dsh-ar-aging/main/docs/assets/quickstart.png)
 
-![dsh-ar-aging quickstart 真实运行输出](docs/assets/dsh-ar-aging-demo.gif)
+![dsh-ar-aging quickstart 真实运行输出](https://raw.githubusercontent.com/PerryLink/dsh-ar-aging/main/docs/assets/dsh-ar-aging-demo.gif)
 
 *同一段真实运行的动图版本。*
 

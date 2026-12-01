@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-ar-aging-hero-en-dark.webp">
-  <img src="docs/assets/dsh-ar-aging-hero-en-light.webp" width="100%" alt="dsh-ar-aging बैनर: पाँच निश्चित एजिंग श्रेणियाँ (0-30 28.9%, 31-60 21.0%, 61-90 5.9%, 91-180 27.2%, 180+ 17.1%), 71.13% अतिदेय अनुपात वाला रिंग और शीर्ष अतिदेय ग्राहक; डेटा quickstart fixture से, as_of 2026-06-30">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-ar-aging/main/docs/assets/dsh-ar-aging-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-ar-aging/main/docs/assets/dsh-ar-aging-hero-en-light.webp" width="100%" alt="dsh-ar-aging बैनर: पाँच निश्चित एजिंग श्रेणियाँ (0-30 28.9%, 31-60 21.0%, 61-90 5.9%, 91-180 27.2%, 180+ 17.1%), 71.13% अतिदेय अनुपात वाला रिंग और शीर्ष अतिदेय ग्राहक; डेटा quickstart fixture से, as_of 2026-06-30">
 </picture>
 
 # dsh-ar-aging
@@ -44,8 +44,8 @@ dsh plugin --profile <profile> add dsh-ar-aging
 - **अनुपयुक्त**: कई मुद्राओं को एक में बदलना (यहाँ FX नहीं है); राइट-ऑफ, डूबत-ऋण प्रावधान, मूल्यह्रास या वसूली सलाह; PDF, स्कैन या Excel सीधे इनपुट के रूप में (पहले CSV निर्यात करें); किसी ऑडिटर, कर सलाहकार या ऋण निर्णय का विकल्प; क्रेडिट नोट / ऋणात्मक इनवॉइस।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-ar-aging-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-ar-aging-flow-v5-light.svg" width="100%" alt="dsh-ar-aging संरचना: ar-ledger.csv (7 कॉलम) → ar_ingest सत्यापन (R0) → समानांतर दो घड़ियाँ, invoice_date से age_days और निश्चित श्रेणी, due_date से days_past_due और अतिदेय ध्वज; परिणाम रिपोर्ट फ़ील्ड में जाता है और ar_export (R1, summary या detail) उसे $DSH_HOME/dsh-ar-aging/exports/ में लिखता है">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-ar-aging/main/docs/assets/dsh-ar-aging-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-ar-aging/main/docs/assets/dsh-ar-aging-flow-v5-light.svg" width="100%" alt="dsh-ar-aging संरचना: ar-ledger.csv (7 कॉलम) → ar_ingest सत्यापन (R0) → समानांतर दो घड़ियाँ, invoice_date से age_days और निश्चित श्रेणी, due_date से days_past_due और अतिदेय ध्वज; परिणाम रिपोर्ट फ़ील्ड में जाता है और ar_export (R1, summary या detail) उसे $DSH_HOME/dsh-ar-aging/exports/ में लिखता है">
 </picture>
 
 ## तीन चरणों में शुरुआत
@@ -142,9 +142,9 @@ dsh plugin --profile <profile> add dsh-ar-aging
 node samples/quickstart/run.mjs --check
 ```
 
-![dsh-ar-aging quickstart का वास्तविक टर्मिनल आउटपुट](docs/assets/quickstart.png)
+![dsh-ar-aging quickstart का वास्तविक टर्मिनल आउटपुट](https://raw.githubusercontent.com/PerryLink/dsh-ar-aging/main/docs/assets/quickstart.png)
 
-![dsh-ar-aging quickstart का वास्तविक टर्मिनल आउटपुट](docs/assets/dsh-ar-aging-demo.gif)
+![dsh-ar-aging quickstart का वास्तविक टर्मिनल आउटपुट](https://raw.githubusercontent.com/PerryLink/dsh-ar-aging/main/docs/assets/dsh-ar-aging-demo.gif)
 
 *उसी असली रन का एनिमेटेड संस्करण।*
 
