@@ -11,7 +11,7 @@
 
 Una herramienta de aging de cuentas por cobrar puramente local para DeepSeek Harness: tres herramientas leen un CSV local, calculan la antigüedad desde la fecha de factura y el vencimiento desde la fecha de vencimiento — sin red, sin llamadas al modelo, sin subidas.
 
-Última verificación: DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
+Última verificación: DeepSeek Harness `dsh-v0.2.4-alpha.4` (2026-12-05).
 
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
