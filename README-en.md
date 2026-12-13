@@ -1,9 +1,10 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-ar-aging/main/docs/assets/dsh-ar-aging-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-ar-aging/main/docs/assets/dsh-ar-aging-hero-en-light.webp" width="100%" alt="dsh-ar-aging banner: fixed five aging buckets (0-30 28.9%, 31-60 21.0%, 61-90 5.9%, 91-180 27.2%, 180+ 17.1%), an overdue-ratio ring at 71.13% and the top overdue customers, all from the checked-in quickstart fixture at as_of 2026-06-30">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-ar-aging/main/docs/assets/dsh-ar-aging-tool-card-2026-12-13.png" width="100%" alt="dsh-ar-aging real tool-result cards: the ar_ingest, ar_aging and ar_export calls rendered by the DeepSeek Harness Web UI">
 </picture>
+
+<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>ar_ingest</code> / <code>ar_aging</code> / <code>ar_export</code> tool results; the expanded card is the aging report (71.1% overdue). The session is a fixture built from the real tool output and loaded by the host, not a mockup.</sub>
 
 # dsh-ar-aging
 
@@ -303,7 +304,7 @@ node --test test/*.test.mjs
 node scripts/gate.mjs
 ```
 
-Current version `0.2.9`; 54 tests pass (`node --test test/*.test.mjs`). Release gate: `node scripts/gate.mjs` (metadata lint + every public acceptance row passing + all four stable error codes exercised). The banner and the structure diagram are generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow for the four 1440x576 webp banners, hand-written SVG for the light/dark 1100x660 diagram) and are safe to re-run; `docs/assets/quickstart.png` is a real captured screenshot, kept together with `docs/assets/quickstart.log`.
+Current version `0.2.10`; 54 tests pass (`node --test test/*.test.mjs`). Release gate: `node scripts/gate.mjs` (metadata lint + every public acceptance row passing + all four stable error codes exercised). The **hero is now a real screenshot**: `docs/assets/dsh-ar-aging-tool-card-2026-12-13.png`, captured with Playwright after the DSH v0.3.0-rc.1 Web UI rendered a real tool-output session built by the pipeline in `00-live/fleet-2026-12-13/assets/toolview-capture/` inside an isolated `DSH_HOME` (2026-12-13). The generated legacy banners (four 1440x576 webp) and the 1100x660 structure diagram stay in `docs/assets/` for external deep links and remain reproducible via [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py); `docs/assets/quickstart.png` is a real captured screenshot, kept together with `docs/assets/quickstart.log`.
 
 Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `accounts-receivable`, `ar-aging`, `aging-report`, `finance`, `csv`, `perrylink`
 

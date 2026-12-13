@@ -12,5 +12,40 @@
     "log_sha256": "6d11b7607472e5f0b88179dc5f686bd80d5625c7e881b7bffe7d5d97f99379f6",
     "image_sha256": "776aebecb966fd4a424298c80dafc3fe4e52b06edfa6164522f588f265008839",
     "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-ar-aging-tool-card-2026-12-13.png",
+    "kind": "tool-result-card",
+    "alt": "dsh-ar-aging real tool-result cards: ar_ingest, ar_aging and ar_export rendered by the DeepSeek Harness Web UI",
+    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the ar_ingest / ar_aging / ar_export tool results from a fixture session built with the tools' real output; the expanded card is the aging report at 71.1% overdue. Not a mockup.",
+    "real": true,
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T11:32:00Z",
+    "viewport": "1440x900",
+    "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures/toolview-ar-20261213/session.v4.jsonl",
+    "session_id": "toolview-ar-20261213",
+    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node capture-real.mjs <token-url-file> toolview-ar-20261213 ar_aging docs/assets/dsh-ar-aging-tool-card-2026-12-13.png capture-facts.json",
+    "selectors": {
+      "tool_card": "[data-tool=\"ar_aging\"]",
+      "card_state_ok": "[data-tool=\"ar_aging\"][data-state=\"ok\"]",
+      "expand_turn_process": "button[data-turn-process]",
+      "expand_tool_group": "button[data-process-activity=\"tools\"]",
+      "expand_card": "[data-tool=\"ar_aging\"] [data-disclosure-row]"
+    },
+    "assertions": [
+      "locator([data-tool=\"ar_aging\"]) count == 1",
+      "card data-state == \"ok\"",
+      "card innerText contains \"ar_aging\"",
+      "card output section rendered from the tool render() text",
+      "three tool cards present: ar_ingest, ar_aging, ar_export",
+      "ar_aging output contains \"overdue 5495000.00 (71.1%)\"",
+      "final assistant reply rendered below the cards"
+    ],
+    "image_sha256": "c9272cfc070146d0c4b2d36afe1883d3ac068df84ff056223cbd3ec7864a524b",
+    "image_bytes": 98167,
+    "command": "node samples/quickstart/run.mjs --check",
+    "run_at": "2026-12-13T11:32:00Z",
+    "output_sha256": "8d3005c3883030013fdfba508b0b5c4987f9a91aeffc763966ced9784b6018cf",
+    "output_path": "samples/quickstart/expected/result.json"
   }
 ]

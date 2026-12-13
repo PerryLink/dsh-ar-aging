@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.10] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-ar-aging-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI rendering a fixture session whose tool results are this plugin's genuine `ar_ingest` / `ar_aging` / `ar_export` output (13 invoices, 71.1% overdue). `capture.json` and `screenshots.json` record the capture as `real: true` together with the session fixture, generation command, selectors and assertions; README version lines are synced to 0.2.10. The old generated banner, flow diagram and demo images stay in `docs/assets/` for external deep links. No code/API change.
+
 ## [0.2.9] - 2026-12-13
 
 ### Fixed

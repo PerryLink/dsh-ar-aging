@@ -1,0 +1,53 @@
+{
+  "schema": "dsh-capture/v1",
+  "repository": "dsh-ar-aging",
+  "storyboard": [
+    "$ node samples/quickstart/run.mjs --check",
+    "$ node --test test/*.test.mjs"
+  ],
+  "commands": [
+    "node samples/quickstart/run.mjs --check",
+    "node --test test/*.test.mjs"
+  ],
+  "heroRealCapture": "docs/assets/dsh-ar-aging-tool-card-2026-12-13.png",
+  "realCaptures": [
+    {
+      "path": "docs/assets/dsh-ar-aging-tool-card-2026-12-13.png",
+      "kind": "tool-result-card",
+      "real": true,
+      "illustrative": false,
+      "dsh_version": "dsh-v0.3.0-rc.1",
+      "captured_at": "2026-12-13T11:32:00Z",
+      "viewport": "1440x900",
+      "browser": "Chromium headless 149.0.7827.55 via Playwright 1.61.1 (--no-sandbox)",
+      "session_id": "toolview-ar-20261213",
+      "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures/toolview-ar-20261213/session.v4.jsonl",
+      "tool": "ar_aging",
+      "spec_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures/toolview-ar-20261213/spec.json",
+      "session_builder": "00-live/fleet-2026-12-13/assets/toolview-capture/make-session.mjs (validate via shipped v4 reader restoreReleasedV4Artifact, then write session.v4.jsonl under an isolated DSH_HOME)",
+      "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node capture-real.mjs <token-url-file> toolview-ar-20261213 ar_aging docs/assets/dsh-ar-aging-tool-card-2026-12-13.png capture-facts.json",
+      "pipeline_doc": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+      "selectors": {
+        "tool_card": "[data-tool=\"ar_aging\"]",
+        "card_state_ok": "[data-tool=\"ar_aging\"][data-state=\"ok\"]",
+        "expand_turn_process": "button[data-turn-process]",
+        "expand_tool_group": "button[data-process-activity=\"tools\"]",
+        "expand_card": "[data-tool=\"ar_aging\"] [data-disclosure-row]"
+      },
+      "assertions": [
+        "locator([data-tool=\"ar_aging\"]) count == 1",
+        "card data-state == \"ok\"",
+        "card innerText contains \"ar_aging\"",
+        "card output section rendered from the tool render() text",
+        "three tool cards present: ar_ingest, ar_aging, ar_export",
+        "ar_aging output contains \"overdue 5495000.00 (71.1%)\"",
+        "final assistant reply rendered below the cards"
+      ],
+      "image_sha256": "c9272cfc070146d0c4b2d36afe1883d3ac068df84ff056223cbd3ec7864a524b",
+      "image_bytes": 98167,
+      "alt": "dsh-ar-aging real tool-result cards: ar_ingest, ar_aging and ar_export rendered by the DeepSeek Harness Web UI",
+      "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the ar_ingest / ar_aging / ar_export tool results from a fixture session built with the tools' real output; the expanded card is the aging report at 71.1% overdue. Not a mockup."
+    }
+  ],
+  "illustrativeNote": "Images under docs/assets labelled illustrative are mockups rendered from real command output. The hero is a REAL tool-result-card screenshot captured by the toolview pipeline: a fixture session built from the three tools' real output, rendered by the live DSH v0.3.0-rc.1 Web UI and captured with Playwright."
+}
