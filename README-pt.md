@@ -146,6 +146,8 @@ node samples/quickstart/run.mjs --check
 
 ![Saída real em terminal do quickstart do dsh-ar-aging](https://raw.githubusercontent.com/PerryLink/dsh-ar-aging/main/docs/assets/dsh-ar-aging-demo.gif)
 
+*Mockup ilustrativo: quadros renderizados a partir da saída real do comando; não é uma captura de tela.*
+
 *A versão animada da mesma execução.*
 
 O exemplo é um razão sintético de 13 linhas com 6 clientes em uma única moeda (CNY). Cobre as cinco faixas, um pagamento parcial, duas faturas liquidadas e um nome de cliente com vírgula, entre aspas conforme RFC 4180 (texto literal de `samples/quickstart/input/ar-ledger.csv`):

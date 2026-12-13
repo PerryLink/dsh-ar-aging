@@ -146,6 +146,8 @@ node samples/quickstart/run.mjs --check
 
 ![Salida real en terminal del quickstart de dsh-ar-aging](https://raw.githubusercontent.com/PerryLink/dsh-ar-aging/main/docs/assets/dsh-ar-aging-demo.gif)
 
+*Mockup ilustrativo: fotogramas renderizados a partir de la salida real del comando; no es una captura de pantalla.*
+
 *La versión animada de la misma ejecución.*
 
 El ejemplo es un libro sintético de 13 filas con 6 clientes en una sola moneda (CNY). Cubre los cinco tramos, un cobro parcial, dos facturas liquidadas y un nombre de cliente con coma, entrecomillado según RFC 4180 (texto literal de `samples/quickstart/input/ar-ledger.csv`):
