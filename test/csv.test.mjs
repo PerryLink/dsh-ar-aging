@@ -54,3 +54,9 @@ test('toCsv joins rows with LF and keeps a trailing newline', () => {
   assert.equal(toCsv([]), '')
   assert.equal(toCsv([['a', 'b,c'], ['d"e', '']]), 'a,"b,c"\n"d""e",\n')
 })
+
+test('toCsv neutralizes formula prefixes but keeps plain numbers', () => {
+  assert.equal(toCsv([['=1+1']]), "'=1+1\n")
+  assert.equal(toCsv([['@cmd']]), "'@cmd\n")
+  assert.equal(toCsv([['-1.5']]), '-1.5\n')
+})

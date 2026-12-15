@@ -24,9 +24,21 @@ export async function readArSource(filePath: string): Promise<string> {
   if (info.size > MAX_SOURCE_BYTES) {
     throw new ArAgingError('E_AR_CSV_ROW', `CSV 有 ${info.size} 字节，超过 20 MB 上限；请按客户或月份拆文件`)
   }
+  let buffer: Buffer
   try {
-    return await readFile(target, 'utf8')
+    buffer = await readFile(target)
   } catch {
     throw new ArAgingError('E_AR_PATH_INVALID', `读不了 ${JSON.stringify(target)}；确认权限后重试`)
+  }
+  // UTF-8 is the documented default; fall back to GBK only when the bytes are
+  // not valid UTF-8, so existing UTF-8 ledgers keep exactly the same decoding.
+  try {
+    return new TextDecoder('utf-8', { fatal: true }).decode(buffer)
+  } catch {
+    try {
+      return new TextDecoder('gbk').decode(buffer)
+    } catch {
+      throw new ArAgingError('E_AR_CSV_ROW', 'CSV 既不是有效 UTF-8，也不是当前运行环境支持的 GBK；请转成 UTF-8 后重试')
+    }
   }
 }

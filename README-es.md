@@ -17,10 +17,10 @@ Una herramienta de aging de cuentas por cobrar puramente local para DeepSeek Har
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
 [![npm](https://img.shields.io/npm/v/dsh-ar-aging?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-ar-aging)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-ar-aging/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-ar-aging/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%3E%3D24.9-339933?style=flat-square&labelColor=2B3245)](#compatibilidad)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibilidad)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-ar-aging?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-ar-aging/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-ar-aging?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-ar-aging)
@@ -97,7 +97,7 @@ Los nombres de las herramientas son API estable; sus descripciones se mantienen 
 
 ## Entrada
 
-- CSV UTF-8 con fila de cabecera y separadores de coma. Se admiten comas entrecomilladas, saltos de línea incrustados y comillas dobladas (RFC 4180), así como CRLF y BOM UTF-8.
+- CSV UTF-8 con fila de cabecera y separadores de coma. Se admiten comas entrecomilladas, saltos de línea incrustados y comillas dobladas (RFC 4180), así como CRLF y BOM UTF-8; si la decodificación UTF-8 falla, se usa GBK como respaldo (sin modificar el archivo original).
 - Cabecera (también funcionan los alias chinos; las columnas extra se ignoran):
 
   ```text
@@ -270,7 +270,7 @@ Los fixtures públicos/sintéticos viven en `samples/quickstart/`; `ACCEPTANCE.c
 - Solo estadísticas de aging y vencimiento: sin castigos, provisión por dudosos, deterioro, estrategia de cobro ni opinión de auditoría.
 - Solo CSV: nada de PDF, escaneos ni Excel, y sin OCR. Exporta primero el CSV desde el sistema de origen.
 - La precisión de importes es de un céntimo; las fechas usan días naturales UTC. Pasa `as_of` explícitamente para un «hoy» reproducible.
-- El CSV exportado solo usa entrecomillado RFC 4180; los prefijos de fórmula de Excel no se sanean.
+- El CSV exportado aplica comillas RFC 4180 y neutraliza prefijos de fórmula de Excel con un `'` inicial (los números simples permanecen numéricos).
 - Solo local: sin red, sin llamadas al modelo, sin subidas.
 - Solo ejemplos públicos/sintéticos; alpha/partial, not counted, sin declaración de GA ni de idoneidad para producción.
 
@@ -278,7 +278,7 @@ Los fixtures públicos/sintéticos viven en `samples/quickstart/`; `ACCEPTANCE.c
 
 | Superficie | Estado |
 |---|---|
-| Harness | `dsh >=0.2.1-rc.3 <0.4.0` |
+| Harness | `dsh >=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0` |
 | Node | `>=24.9.0 <25` |
 | Plataformas | Todas; solo archivos locales |
 | Datos | Sin red, sin llamadas al modelo, sin subidas |

@@ -17,10 +17,10 @@ DeepSeek Harness के लिए पूरी तरह लोकल AR एज�
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
 [![npm](https://img.shields.io/npm/v/dsh-ar-aging?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-ar-aging)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-ar-aging/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-ar-aging/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%3E%3D24.9-339933?style=flat-square&labelColor=2B3245)](#संगतता)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#संगतता)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-ar-aging?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-ar-aging/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-ar-aging?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-ar-aging)
@@ -97,7 +97,7 @@ dsh plugin --profile <profile> add dsh-ar-aging
 
 ## इनपुट
 
-- हेडर पंक्ति और अल्पविराम विभाजक वाला UTF-8 CSV। उद्धृत अल्पविराम, एम्बेडेड न्यूलाइन और दोहरे उद्धरण (RFC 4180) समर्थित हैं, साथ ही CRLF और UTF-8 BOM भी।
+- हेडर पंक्ति और अल्पविराम विभाजक वाला UTF-8 CSV। उद्धृत अल्पविराम, एम्बेडेड न्यूलाइन और दोहरे उद्धरण (RFC 4180) समर्थित हैं, साथ ही CRLF और UTF-8 BOM भी; अमान्य UTF-8 पर GBK डिकोडिंग पर फ़ॉलबैक होता है (मूल फ़ाइल नहीं बदलती)।
 - हेडर (चीनी उपनाम भी चलते हैं; अतिरिक्त कॉलम अनदेखे होते हैं):
 
   ```text
@@ -268,7 +268,7 @@ node samples/quickstart/run.mjs --check
 - केवल एजिंग और अतिदेय आँकड़े: कोई राइट-ऑफ, डूबत-ऋण प्रावधान, मूल्यह्रास, वसूली रणनीति या ऑडिट राय नहीं।
 - केवल CSV: कोई PDF, स्कैन या Excel नहीं, और OCR नहीं। पहले स्रोत प्रणाली से CSV निर्यात करें।
 - राशि की परिशुद्धता एक सेंट है; तिथियाँ UTC कैलेंडर दिन उपयोग करती हैं। पुनरुत्पाद्य «आज» के लिए `as_of` स्पष्ट रूप से दें।
-- निर्यातित CSV केवल RFC 4180 उद्धरण उपयोग करता है; Excel सूत्र उपसर्ग सैनिटाइज़ नहीं किए जाते।
+- निर्यातित CSV RFC 4180 उद्धरण करता है और Excel सूत्र उपसर्गों को प्रारंभिक `'` से न्यूट्रल करता है (सादे अंक वैसे ही रहते हैं)।
 - केवल लोकल: कोई नेटवर्क नहीं, कोई मॉडल कॉल नहीं, कोई अपलोड नहीं।
 - केवल सार्वजनिक/सिंथेटिक नमूने; alpha/partial, not counted, GA या प्रोडक्शन-तैयारी का कोई दावा नहीं।
 
@@ -276,7 +276,7 @@ node samples/quickstart/run.mjs --check
 
 | सतह | स्थिति |
 |---|---|
-| Harness | `dsh >=0.2.1-rc.3 <0.4.0` |
+| Harness | `dsh >=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0` |
 | Node | `>=24.9.0 <25` |
 | प्लेटफ़ॉर्म | सभी; केवल लोकल फ़ाइलें |
 | डेटा | कोई नेटवर्क नहीं, कोई मॉडल कॉल नहीं, कोई अपलोड नहीं |

@@ -17,10 +17,10 @@
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
 [![npm](https://img.shields.io/npm/v/dsh-ar-aging?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-ar-aging)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-ar-aging/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-ar-aging/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%3E%3D24.9-339933?style=flat-square&labelColor=2B3245)](#兼容性)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#兼容性)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-ar-aging?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-ar-aging/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-ar-aging?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-ar-aging)
@@ -97,7 +97,7 @@ dsh plugin --profile <profile> add dsh-ar-aging
 
 ## 输入
 
-- 格式：UTF-8 CSV，首行表头，逗号分隔；支持带引号的逗号、换行和双引号（RFC 4180），支持 CRLF 和 BOM。
+- 格式：UTF-8 CSV，首行表头，逗号分隔；支持带引号的逗号、换行和双引号（RFC 4180），支持 CRLF 和 BOM；UTF-8 解码失败时回退 GBK（不改写原文件）。
 - 表头：`customer,invoice_no,invoice_date,due_date,amount_cents,currency,paid_cents`。也接受 `客户 / 发票号 / 开票日 / 到期日 / 金额分 / 币种 / 已收金额分` 等中文别名；多出的列会被忽略。
 - 日期：`YYYY-MM-DD`；`due_date` 不能早于 `invoice_date`。
 - 金额：整数**分**；`amount_cents > 0`，`0 <= paid_cents <= amount_cents`。
@@ -250,7 +250,7 @@ node samples/quickstart/run.mjs --check
 - 只做账龄与逾期统计：不做核销、坏账准备、减值、催收策略或审计结论。
 - 只读 CSV：不读 PDF / 扫描件 / Excel，不做 OCR；请先从源系统导出 CSV。
 - 金额精度到分；日期按 UTC 日历日；跨时区的「今天」请显式传 `as_of`。
-- 导出 CSV 只做 RFC 4180 引号转义，不做 Excel 公式前缀清洗；不要用 Excel 直接打开来源不明的 CSV。
+- 导出 CSV 在对逗号、引号、换行做 RFC 4180 转义的同时，会对以 `=`、`+`、`-`、`@`、制表/回车/换行开头的公式形态文本加 `'` 前缀（普通数字保持不变）。
 - 只在本机读写；不联网、不调用模型、不上传。
 - 仅公开/合成样例；alpha/partial、not counted，不作 GA 或生产可用声明。
 
@@ -258,7 +258,7 @@ node samples/quickstart/run.mjs --check
 
 | 维度 | 状态 |
 |---|---|
-| Harness | `dsh >=0.2.1-rc.3 <0.4.0` |
+| Harness | `dsh >=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0` |
 | Node | `>=24.9.0 <25` |
 | 平台 | 全平台；仅本地文件 |
 | 数据 | 不联网、不调用模型、不上传 |
