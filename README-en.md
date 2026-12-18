@@ -12,7 +12,7 @@
 
 A local-only AR aging tool for DeepSeek Harness: three tools read one local CSV, age invoices from the invoice date, measure overdue from the due date — no network, no model call, no upload.
 
-Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Last verified on DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -304,7 +304,7 @@ node --test test/*.test.mjs
 node scripts/gate.mjs
 ```
 
-Current version `0.2.11`; 54 tests pass (`node --test test/*.test.mjs`). Release gate: `node scripts/gate.mjs` (metadata lint + every public acceptance row passing + all four stable error codes exercised). The **hero is now a real screenshot**: `docs/assets/dsh-ar-aging-tool-card-2026-12-13.png`, captured with Playwright after the DSH v0.3.0-rc.1 Web UI rendered a real tool-output session built by the pipeline in `00-live/fleet-2026-12-13/assets/toolview-capture/` inside an isolated `DSH_HOME` (2026-12-13). The generated legacy banners (four 1440x576 webp) and the 1100x660 structure diagram stay in `docs/assets/` for external deep links and remain reproducible via [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py); `docs/assets/quickstart.png` is a real captured screenshot, kept together with `docs/assets/quickstart.log`.
+Current version `0.2.12`; 54 tests pass (`node --test test/*.test.mjs`). Release gate: `node scripts/gate.mjs` (metadata lint + every public acceptance row passing + all four stable error codes exercised). The **hero is now a real screenshot**: `docs/assets/dsh-ar-aging-tool-card-2026-12-13.png`, captured with Playwright after the DSH v0.3.0-rc.1 Web UI rendered a real tool-output session built by the pipeline in `00-live/fleet-2026-12-13/assets/toolview-capture/` inside an isolated `DSH_HOME` (2026-12-13). The generated legacy banners (four 1440x576 webp) and the 1100x660 structure diagram stay in `docs/assets/` for external deep links and remain reproducible via [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py); `docs/assets/quickstart.png` is a real captured screenshot, kept together with `docs/assets/quickstart.log`.
 
 Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `accounts-receivable`, `ar-aging`, `aging-report`, `finance`, `csv`, `perrylink`
 

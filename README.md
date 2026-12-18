@@ -12,7 +12,7 @@
 
 面向 DeepSeek Harness 的纯本地应收账龄工具：三个工具读一份本地 CSV，按开票日算账龄、按到期日算逾期，全部计算在本机完成——不联网、不调用模型、不上传。
 
-最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -285,7 +285,7 @@ node --test test/*.test.mjs
 node scripts/gate.mjs
 ```
 
-当前版本 `0.2.11`，54 项测试通过（`node --test test/*.test.mjs`）。发布门禁：`node scripts/gate.mjs`（元数据 lint + 公开验收行全过 + 四个稳定错误码全被触发）。**hero 为真实截图**：`docs/assets/dsh-ar-aging-tool-card-2026-12-13.png` 由 `00-live/fleet-2026-12-13/assets/toolview-capture/` 的管线在隔离 `DSH_HOME` 中构造真实工具输出会话，再由 DSH v0.3.0-rc.1 Web UI 渲染并 Playwright 截图（2026-12-13）。程序生成的旧横幅（1440×576 webp 四张）与 1100×660 结构图仍保留在 `docs/assets/` 供外链使用，也可用 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 重新生成；`docs/assets/quickstart.png` 为真实运行截图，配合 `docs/assets/quickstart.log` 保留。
+当前版本 `0.2.12`，54 项测试通过（`node --test test/*.test.mjs`）。发布门禁：`node scripts/gate.mjs`（元数据 lint + 公开验收行全过 + 四个稳定错误码全被触发）。**hero 为真实截图**：`docs/assets/dsh-ar-aging-tool-card-2026-12-13.png` 由 `00-live/fleet-2026-12-13/assets/toolview-capture/` 的管线在隔离 `DSH_HOME` 中构造真实工具输出会话，再由 DSH v0.3.0-rc.1 Web UI 渲染并 Playwright 截图（2026-12-13）。程序生成的旧横幅（1440×576 webp 四张）与 1100×660 结构图仍保留在 `docs/assets/` 供外链使用，也可用 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 重新生成；`docs/assets/quickstart.png` 为真实运行截图，配合 `docs/assets/quickstart.log` 保留。
 
 Topics：`dsh`、`dsh-plugin`、`deepseek-harness`、`accounts-receivable`、`ar-aging`、`aging-report`、`finance`、`csv`、`perrylink`
 
