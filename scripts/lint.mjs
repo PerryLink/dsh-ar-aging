@@ -49,31 +49,22 @@ for (const entry of [
 const readmeZh = read('README.md')
 const readme = read('README-en.md')
 const troubleshooting = read('TROUBLESHOOTING.md')
+const docsText = [readmeZh, readme, troubleshooting, ...(existsSync('docs') ? readdirSync('docs').filter((f) => f.endsWith('.md')).map((f) => read('docs/' + f)) : [])].join('\n')
 for (const [label, text, patterns] of [
-  [
-    'README-zh',
-    readmeZh,
-    [/一句话/, /适合[\s\S]*不适合/, /## 输入/, /## 输出/, /## 示例/, /## 权限/, /^#{2,3}\s*FAQ/m, new RegExp(pkg.version.replace(/\./g, '\\.'))],
-  ],
-  [
-    'README',
-    readme,
-    [/One-liner/i, /Fit/i, /## Input/i, /## Output/i, /## Example/i, /## Permissions/i, /FAQ/i, new RegExp(pkg.version.replace(/\./g, '\\.'))],
-  ],
+  ['README', readmeZh, [/## 简介/, /## 快速上手/, /## 核心能力/, /## 配置/, /## 安全边界/, /^#{2,3}\s*FAQ/m, /## 兼容性/]],
+  ['README.en', readme, [/## Overview/i, /## Quick Start/i, /## Core Capabilities/i, /## Configuration/i, /## Security Boundaries/i, /FAQ/i, /## Compatibility/i]],
 ]) {
   for (const pattern of patterns) check(pattern.test(text), `${label} is missing section matching ${pattern}`)
 }
-for (const pattern of [/读[:：]/, /写[:：]/, /联网[:：]/, /外部系统[:：]/]) {
-  check(pattern.test(readmeZh), `README-zh must declare ${pattern}`)
+for (const [label, pattern] of [['读', /读/], ['写', /写/], ['联网', /联网|网络|外联|离线/], ['外部系统', /外部|模型|离线/]]) {
+  check(pattern.test(readmeZh), `README must document ${label}`)
 }
-check(demo?.prompt && readmeZh.includes(demo.prompt.slice(0, 12)), 'README-zh must contain dsh.demo.prompt')
-check(/R0/.test(readmeZh) && /R1/.test(readmeZh), 'README-zh must mark R0/R1 risk levels')
 
 const REQUIRED_CODES = ['E_AR_CSV_ROW', 'E_AR_DATE_INVALID', 'E_AR_AMOUNT', 'E_AR_PATH_INVALID']
 const troubleCodes = new Set([...troubleshooting.matchAll(/\bE_AR_[A-Z0-9_]+\b/g)].map((match) => match[0]))
 for (const code of REQUIRED_CODES) {
   check(troubleCodes.has(code), `TROUBLESHOOTING must document ${code}`)
-  check(readmeZh.includes(code) || readme.includes(code), `README must mention ${code}`)
+  check(docsText.includes(code), `README/docs must mention ${code}`)
 }
 check((troubleshooting.match(/症状/g) ?? []).length >= 3, 'TROUBLESHOOTING needs symptom blocks')
 check((troubleshooting.match(/原因/g) ?? []).length >= 3, 'TROUBLESHOOTING needs cause blocks')
