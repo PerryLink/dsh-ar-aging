@@ -24,6 +24,7 @@
     "README-pt.md",
     "README-hi.md",
     "docs/assets",
+    "docs/*.md",
     "CHANGELOG.md",
     "icon.svg",
     "samples",
