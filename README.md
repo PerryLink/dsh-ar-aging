@@ -9,7 +9,7 @@
 ![dsh-ar-aging 在 DeepSeek Harness Web UI 中的真实工具结果卡片](docs/assets/dsh-ar-aging-tool-card-2026-12-13.png)
 
 <!-- automd:compat -->
-DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero runtime dependencies
+DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero runtime dependencies · 轴1 执行隔离：Plugin Local-Only（插件零外联） · 轴2 端到端数据边界：`Egress: Unknown (Host-Managed)`（非 `E2E-Airgapped` 自证，取决于宿主机模型端点）
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
