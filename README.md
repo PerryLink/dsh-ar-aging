@@ -9,7 +9,7 @@
 ![dsh-ar-aging 在 DeepSeek Harness Web UI 中的真实工具结果卡片](docs/assets/dsh-ar-aging-tool-card-2026-12-13.png)
 
 <!-- automd:compat -->
-DSH `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero runtime dependencies
+DSH `>=0.3.0-rc.4 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero runtime dependencies
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -86,7 +86,7 @@ node samples/quickstart/run.mjs --check
 
 ## 兼容性
 
-- **DeepSeek Harness**：`>=0.3.0-rc.4 <0.4.0-0`
+- **DeepSeek Harness**：`>=0.3.0-rc.4 <0.5.0-0`
 - **Node.js**：`>=24.9.0 <25`（零运行时依赖）
 - **Peer Dependencies**：`@deepseek-ai/cordis`、`@deepseek-ai/dsh-tools`
 
