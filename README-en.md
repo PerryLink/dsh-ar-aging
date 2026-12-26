@@ -33,7 +33,10 @@ dsh plugin --profile <profile> add dsh-ar-aging
 2. Verify registration and run the golden quickstart fixture:
 
 ```sh
+# macOS / Linux
 dsh --profile <profile> --dump-config | grep dsh-ar-aging
+# Windows PowerShell
+dsh --profile <profile> --dump-config | Select-String dsh-ar-aging
 node samples/quickstart/run.mjs --check
 ```
 

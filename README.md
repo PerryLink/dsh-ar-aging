@@ -33,7 +33,10 @@ dsh plugin --profile <profile> add dsh-ar-aging
 2. 验证挂载并运行自带样例核对金标：
 
 ```sh
+# macOS / Linux
 dsh --profile <profile> --dump-config | grep dsh-ar-aging
+# Windows PowerShell
+dsh --profile <profile> --dump-config | Select-String dsh-ar-aging
 node samples/quickstart/run.mjs --check
 ```
 

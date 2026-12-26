@@ -34,6 +34,8 @@ dsh plugin --profile <profile> add dsh-ar-aging
 
 ```sh
 dsh --profile <profile> --dump-config | grep dsh-ar-aging
+# Windows PowerShell
+dsh --profile <profile> --dump-config | Select-String dsh-ar-aging
 node samples/quickstart/run.mjs --check
 ```
 
