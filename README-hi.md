@@ -9,7 +9,7 @@
 ![dsh-ar-aging tool result card in DeepSeek Harness Web UI](docs/assets/dsh-ar-aging-tool-card-2026-12-13.png)
 
 <!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero runtime dependencies
+DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 · Zero runtime dependencies
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -89,7 +89,7 @@ Generate an AR aging report as of 2026-06-30 with five buckets, customer summary
 ## संगतता
 
 - **DeepSeek Harness**: `>=0.4.0-rc.1 <0.5.0-0`
-- **Node.js**: `>=24.9.0 <25` (शून्य रनटाइम निर्भरताएँ)
+- **Node.js**: `>=24.9.0 <25 || >=26.13.1` (शून्य रनटाइम निर्भरताएँ)
 - **Peer Dependencies**: `@deepseek-ai/cordis`, `@deepseek-ai/dsh-tools`
 
 ## विस्तार और उन्नत उपयोग
