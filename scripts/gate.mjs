@@ -9,8 +9,8 @@ import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 
 try {
-  execFileSync(process.execPath, ['scripts/lint.mjs'], { stdio: 'inherit' })
-  execFileSync(process.execPath, ['scripts/acceptance.mjs'], { stdio: 'inherit' })
+  execFileSync(process.execPath, ['scripts/lint.mjs'], { stdio: 'inherit', windowsHide: true })
+  execFileSync(process.execPath, ['scripts/acceptance.mjs'], { stdio: 'inherit', windowsHide: true })
 } catch {
   process.exit(1)
 }

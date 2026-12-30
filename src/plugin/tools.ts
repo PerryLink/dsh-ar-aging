@@ -26,7 +26,7 @@ export function createTools(deps: ToolDeps) {
   const ingest = defineTool({
     name: 'ar_ingest',
     description:
-      'Validate and normalize a local AR ledger CSV (customer, invoice_no, invoice_date, due_date, amount_cents, currency, paid_cents). Returns totals and a 5-row preview; one file must use one currency. Read-only.',
+      'Validate and normalize a local AR ledger CSV (customer, invoice_no, invoice_date, due_date, amount_cents, currency, paid_cents). Returns totals and a 5-row preview; one file must use one…',
     parameters: { path: { type: 'string', required: true } },
     output: {
       schema: {
@@ -79,7 +79,7 @@ export function createTools(deps: ToolDeps) {
   const aging = defineTool({
     name: 'ar_aging',
     description:
-      'Bucket open AR invoices by age at as_of into 0-30/31-60/61-90/91-180/180+ days (age counts from invoice_date), then return customer totals, overdue ratio (by due_date) and the top overdue customers. Read-only.',
+      'Bucket open AR invoices by age at as_of into 0-30/31-60/61-90/91-180/180+ days (age counts from invoice_date), then return customer totals, overdue ratio (by due_date) and the top overdue…',
     parameters: {
       path: { type: 'string', required: true },
       as_of: { type: 'string', required: true },
@@ -175,6 +175,7 @@ export function createTools(deps: ToolDeps) {
           `AR aging ${value.as_of}: outstanding ${formatCents(value.totals.outstanding_cents)}, overdue ${formatCents(value.totals.overdue_cents)} (${(value.totals.overdue_ratio * 100).toFixed(1)}%), top overdue ${value.top_overdue.length} customer(s)`,
         ),
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const context = buildAgingContext(await load(args.path), args.as_of)
       return toAgingReport(context, args.top_n ?? 5)
